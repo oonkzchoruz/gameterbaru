@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Game Viral 2026</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg,#020617,#0f172a);
+  color:#fff;
+  text-align:center;
+}
+
+.container {
+  padding:40px 20px;
+}
+
+h1 {
+  font-size:28px;
+}
+
+img {
+  width:260px;
+  border-radius:12px;
+  box-shadow:0 0 20px rgba(0,255,150,0.3);
+}
+
+button {
+  margin-top:20px;
+  padding:15px 30px;
+  font-size:18px;
+  background:#22c55e;
+  color:white;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.progress {
+  width:80%;
+  margin:20px auto;
+  background:#1e293b;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar {
+  width:0%;
+  height:15px;
+  background:#22c55e;
+}
+
+.timer {
+  margin-top:15px;
+  color:#facc15;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎮 Game Ini Lagi Viral di TikTok!</h1>
+<p>Cuma sedikit orang yang bisa akses sekarang 😱</p>
+
+<img src="game.jpg">
+
+<div class="progress">
+  <div class="bar" id="bar"></div>
+</div>
+
+<p id="loadingText">Memuat file... 0%</p>
+
+<button id="btn" style="display:none;" onclick="goLink()">
+⬇️ DOWNLOAD SEKARANG
+</button>
+
+<div class="timer" id="timer"></div>
+
+<p>⭐⭐⭐⭐⭐ 4.9 (18.532 download)</p>
+
+</div>
+
+<script>
+let progress = 0;
+let bar = document.getElementById("bar");
+let text = document.getElementById("loadingText");
+let btn = document.getElementById("btn");
+
+let load = setInterval(() => {
+  progress += Math.floor(Math.random()*10)+5;
+  if(progress >= 100){
+    progress = 100;
+    clearInterval(load);
+    text.innerHTML = "File siap diunduh!";
+    btn.style.display = "inline-block";
+    startTimer();
+  }
+  bar.style.width = progress + "%";
+  text.innerHTML = "Memuat file... " + progress + "%";
+}, 300);
+
+function goLink(){
+  window.location.href = "LINK_ADSTERRA";
+}
+
+function startTimer(){
+  let time = 10;
+  let timer = document.getElementById("timer");
+
+  let countdown = setInterval(()=>{
+    time--;
+    timer.innerHTML = "⏳ Akses terbatas: " + time + " detik";
+
+    if(time <= 0){
+      clearInterval(countdown);
+      goLink(); // auto redirect
+    }
+  },1000);
+}
+</script>
+
+</body>
+</html>
